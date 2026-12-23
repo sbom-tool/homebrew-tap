@@ -2,15 +2,17 @@ class SbomTools < Formula
   desc "Semantic SBOM diff and analysis tool"
   homepage "https://github.com/sbom-tool/sbom-tools"
   # URL pinned to immutable commit SHA (not mutable tag) for supply chain safety
-  url "https://github.com/sbom-tool/sbom-tools/archive/7fe05e139f7626f4871595661a712dc92166592a.tar.gz"
-  version "0.4.0"
-  sha256 "41d510f2bb12dfc722943114da277683c716fbd0b2d8772a740d46320980530c"
+  url "https://github.com/sbom-tool/sbom-tools/archive/1057f6fd378fd687ad9fbb946a95887328774873.tar.gz"
+  version "0.5.0"
+  sha256 "81da449e7f15e28c58a67379ff2e8b01a3698b9f88515bfe0bf7e1b015d9bc6d"
   license "MIT"
 
   depends_on "rust" => :build
 
   def install
     system "cargo", "install", *std_cargo_args
+    generate_completions_from_executable(bin/"sbom-tools", "completions")
+    (man1/"sbom-tools.1").write Utils.safe_popen_read(bin/"sbom-tools", "man")
   end
 
   test do
