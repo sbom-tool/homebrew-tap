@@ -40,8 +40,8 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" "$(brew --prefix)/Homebrew/Library/Taps/sbom-tool/homebrew-tap"
 
       - name: Install from formula
-        run: brew install --build-from-source sbom-tool/tap/sbom-tools
-        timeout-minutes: 15
+        run: brew install sbom-tool/tap/sbom-tools
+        timeout-minutes: 5
 
       - name: Run formula tests
         run: brew test sbom-tool/tap/sbom-tools

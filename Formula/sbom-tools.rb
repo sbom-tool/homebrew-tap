@@ -1,16 +1,35 @@
 class SbomTools < Formula
   desc "Semantic SBOM diff and analysis tool"
   homepage "https://github.com/sbom-tool/sbom-tools"
-  # URL pinned to immutable commit SHA (not mutable tag) for supply chain safety
-  url "https://github.com/sbom-tool/sbom-tools/archive/1057f6fd378fd687ad9fbb946a95887328774873.tar.gz"
   version "0.5.0"
-  sha256 "81da449e7f15e28c58a67379ff2e8b01a3698b9f88515bfe0bf7e1b015d9bc6d"
   license "MIT"
 
-  depends_on "rust" => :build
+  on_macos do
+    on_arm do
+      url "https://github.com/sbom-tool/sbom-tools/releases/download/v0.5.0/sbom-tools-macos-aarch64.tar.gz"
+      sha256 "940175fe42b6a2d9dba4ba0a3bda6049158e61bee94422405b4eac10e6d67c21"
+    end
+
+    on_intel do
+      url "https://github.com/sbom-tool/sbom-tools/releases/download/v0.5.0/sbom-tools-macos-x86_64.tar.gz"
+      sha256 "47989604a76b3e983ee5f7079a710189d4c75584542b0d08ea690c1ed4f7a8c9"
+    end
+  end
+
+  on_linux do
+    on_arm do
+      url "https://github.com/sbom-tool/sbom-tools/releases/download/v0.5.0/sbom-tools-linux-aarch64.tar.gz"
+      sha256 "0878a4537abc0ba126c36cabf5ec266e732d8dc8965442781474066a42286611"
+    end
+
+    on_intel do
+      url "https://github.com/sbom-tool/sbom-tools/releases/download/v0.5.0/sbom-tools-linux-x86_64.tar.gz"
+      sha256 "dfaae7caa11f2b7002845d1b5540e5aa306ffa7ebb754bf2c118312105e56e52"
+    end
+  end
 
   def install
-    system "cargo", "install", *std_cargo_args
+    bin.install "sbom-tools"
     generate_completions_from_executable(bin/"sbom-tools", "completions")
     (man1/"sbom-tools.1").write Utils.safe_popen_read(bin/"sbom-tools", "man")
   end
