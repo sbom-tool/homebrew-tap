@@ -23,6 +23,7 @@ jobs:
       - name: Tap and audit formula
         run: |
           brew tap-new --no-git sbom-tool/tap
+          brew trust sbom-tool/tap
           cp Formula/sbom-tools.rb "$(brew --repository sbom-tool/tap)/Formula/"
           brew audit --formula sbom-tool/tap/sbom-tools
 
@@ -36,12 +37,13 @@ jobs:
 
       - name: Tap local checkout
         run: |
-          mkdir -p "$(brew --prefix)/Homebrew/Library/Taps/sbom-tool"
-          ln -s "$GITHUB_WORKSPACE" "$(brew --prefix)/Homebrew/Library/Taps/sbom-tool/homebrew-tap"
+          mkdir -p "$(brew --repo)/Library/Taps/sbom-tool"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repo)/Library/Taps/sbom-tool/homebrew-tap"
+          brew trust sbom-tool/tap
 
       - name: Install from formula
-        run: brew install --build-from-source sbom-tool/tap/sbom-tools
-        timeout-minutes: 15
+        run: brew install sbom-tool/tap/sbom-tools
+        timeout-minutes: 5
 
       - name: Run formula tests
         run: brew test sbom-tool/tap/sbom-tools
